@@ -11,6 +11,7 @@ import warnings
 from argparse import RawTextHelpFormatter
 
 from TTS.utils.generic_utils import ConsoleFormatter, setup_logger
+from TTS.utils.sentence_splitters import SENTENCE_SPLITTERS
 
 logger = logging.getLogger(__name__)
 
@@ -192,6 +193,13 @@ def parse_args(arg_list: list[str] | None) -> argparse.Namespace:
         default="tts_output.wav",
         help="Output wav file path.",
     )
+    parser.add_argument(
+        "--sentence_splitter",
+        type=str,
+        choices=list(SENTENCE_SPLITTERS),
+        default="yasbd",
+        help="Sentence splitter backend.",
+    )
     parser.add_argument("--use_cuda", action="store_true", help="DEPRECATED, use `--device cuda`.")
     parser.add_argument("--device", type=str, help="Device to run model on.", default="cpu")
     parser.add_argument(
@@ -369,6 +377,7 @@ def main(arg_list: list[str] | None = None) -> None:
             encoder_config_path=args.encoder_config_path,
             speakers_file_path=args.speakers_file_path,
             progress_bar=args.progress_bar,
+            sentence_splitter=args.sentence_splitter,
         ).to(device)
 
         # query speaker ids of a multi-speaker model.
