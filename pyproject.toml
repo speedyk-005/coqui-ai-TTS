@@ -91,11 +91,11 @@ dependencies = [
 
 [project.optional-dependencies]
 cpu = [
-    "torch>=2.2",
+    "torch>=2.2,<2.16",
     "torchaudio>=2.2.0",
 ]
 cuda = [
-    "torch>=2.2",
+    "torch>=2.2,<2.16",
     "torchaudio>=2.2.0",
 ]
 # torchcodec needed from torch>=2.9
